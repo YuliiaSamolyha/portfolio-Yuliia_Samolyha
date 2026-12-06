@@ -190,7 +190,7 @@ a:focus-visible {
 .step {
   padding: 16px 6px 14px;
   background: var(--card);
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--accent-soft);
   border-bottom: 1px solid var(--accent-soft);
 }
 
