@@ -23,7 +23,7 @@ html {
 
 body {
   margin: 0;
-  padding: 9px 12px;
+  padding: 0;
   background: var(--bg-outer);
   color: var(--text);
   font-family: var(--font-body);
@@ -32,7 +32,8 @@ body {
 }
 
 .page {
-  max-width: 920px;
+  width: 100%;
+  max-width: none;
   margin: 0 auto;
   padding: 30px 68px 60px;
   background: var(--bg);
