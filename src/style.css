@@ -9,6 +9,8 @@
   --ok: #11d642;
   --font-head: 'Cormorant Garamond', Georgia, serif;
   --font-body: 'Open Sans', system-ui, sans-serif;
+  /* 1 design px of the 1440px Figma frame; scales with the viewport */
+  --u: clamp(0.65px, calc(100vw / 1440), 1px);
 }
 
 *,
@@ -35,7 +37,7 @@ body {
   width: 100%;
   max-width: none;
   margin: 0 auto;
-  padding: 30px 68px 60px;
+  padding: calc(var(--u) * 46) calc(var(--u) * 105) calc(var(--u) * 92);
   background: var(--bg);
 }
 
@@ -49,21 +51,21 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: calc(var(--u) * 37);
 }
 
 .logo {
   font-family: var(--font-head);
-  font-size: 26px;
+  font-size: calc(var(--u) * 40);
   font-weight: 700;
 }
 
 .nav {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: calc(var(--u) * 28);
   font-family: var(--font-head);
-  font-size: 15px;
+  font-size: calc(var(--u) * 23);
   font-weight: 700;
 }
 
@@ -77,10 +79,10 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 28px;
+  padding: calc(var(--u) * 6) calc(var(--u) * 21);
   border: 1px solid var(--accent);
   font-family: var(--font-head);
-  font-size: 15px;
+  font-size: calc(var(--u) * 23);
   font-weight: 700;
   transition: background-color 0.2s, transform 0.2s;
 }
@@ -103,7 +105,7 @@ a {
 }
 
 .btn--nav {
-  margin-left: 6px;
+  margin-left: calc(var(--u) * 9);
 }
 
 .btn:focus-visible,
@@ -116,101 +118,115 @@ a:focus-visible {
 .label {
   margin: 0;
   font-family: var(--font-head);
-  font-size: 12px;
+  font-size: calc(var(--u) * 18);
   font-weight: 500;
 }
 
 .header + main > .label:first-child {
-  margin-top: 6px;
+  margin-top: calc(var(--u) * 9);
 }
 
 /* Hero */
 .hero {
   display: grid;
-  grid-template-columns: 265px 1fr;
-  gap: 66px;
-  margin: 28px 0 56px;
-  align-items: start;
+  grid-template-columns: calc(var(--u) * 408) 1fr;
+  gap: calc(var(--u) * 102);
+  margin: calc(var(--u) * 43) 0 calc(var(--u) * 56);
+  align-items: stretch;
 }
 
 .hero__photo {
   display: block;
-  width: 265px;
+  width: calc(var(--u) * 408);
   height: auto;
   aspect-ratio: 265 / 320;
   object-fit: cover;
 }
 
+.hero__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero__photo {
+  align-self: start;
+}
+
 .hero__title {
-  margin: 0 0 18px;
+  margin: calc(var(--u) * -12) 0 calc(var(--u) * 28);
   font-family: var(--font-head);
-  font-size: 40px;
+  font-size: calc(var(--u) * 62);
   font-weight: 700;
   line-height: 1.2;
 }
 
 .hero__lead {
-  margin: 0 0 28px;
-  font-size: 23px;
+  margin: 0 0 calc(var(--u) * 43);
+  font-size: calc(var(--u) * 35);
   line-height: 1.3;
 }
 
 .hero__status {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin: 0 0 24px;
-  font-size: 15px;
+  gap: calc(var(--u) * 12);
+  margin: 0 0 calc(var(--u) * 37);
+  font-size: calc(var(--u) * 23);
 }
 
 .dot {
   flex: none;
-  width: 10px;
-  height: 10px;
+  width: calc(var(--u) * 15);
+  height: calc(var(--u) * 15);
   border-radius: 50%;
   background: var(--ok);
 }
 
 .hero__actions {
+  margin-top: auto;
   display: flex;
   flex-wrap: wrap;
-  gap: 46px;
+  gap: calc(var(--u) * 71);
 }
 
 /* Process steps */
 .steps {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin: 28px 0 52px;
+  gap: calc(var(--u) * 25);
+  margin: calc(var(--u) * 43) 0 calc(var(--u) * 56);
   padding: 0;
   list-style: none;
 }
 
 .step {
-  padding: 16px 6px 14px;
+  padding: calc(var(--u) * 25) calc(var(--u) * 9) calc(var(--u) * 22);
   background: var(--card);
   border-top: 1px solid var(--accent-soft);
   border-bottom: 1px solid var(--accent-soft);
 }
 
 .step h2 {
-  margin: 0 0 12px;
+  margin: 0 0 calc(var(--u) * 18);
   font-family: var(--font-head);
-  font-size: 19px;
+  font-size: calc(var(--u) * 29);
   font-weight: 700;
   line-height: 1.2;
 }
 
 .step p {
   margin: 0;
-  padding: 0 0 36px 0;
-  font-size: 13px;
+  padding: 0 0 calc(var(--u) * 55) 0;
+  font-size: calc(var(--u) * 20);
   line-height: 1.3;
 }
 
 /* Tablet / mobile */
 @media (max-width: 860px) {
+  :root {
+    --u: 0.65px;
+  }
+
   .page {
     padding: 24px 24px 48px;
   }
