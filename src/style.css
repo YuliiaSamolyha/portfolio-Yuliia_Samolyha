@@ -147,7 +147,7 @@ a {
 
 .btn--outline {
   background: transparent;
-  border-color: var(--text-muted);
+  border-color: var(--accent);
 }
 
 .btn--outline:hover {
